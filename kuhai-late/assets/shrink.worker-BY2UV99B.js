@@ -1,0 +1,1 @@
+{let e=self;e.postMessage({n:0},[]),e.onmessage=t=>{let{n,a:r,w:i,h:a}=t.data;createImageBitmap(r,{resizeWidth:i,resizeHeight:a,resizeQuality:`high`,premultiplyAlpha:`none`,colorSpaceConversion:`none`}).then(t=>{r.close(),e.postMessage({n,b:t},[t])},()=>e.postMessage({n,b:r},[r]))}}
