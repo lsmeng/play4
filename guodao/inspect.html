@@ -1,0 +1,15 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=robots content=noindex><title>老国道 — 07 号车慢放检查</title><meta name=viewport content="width=device-width">
+<style>
+html,body{margin:0;height:100%;background:#0b0a09;overflow:hidden;font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#efe9dd;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;cursor:grab}#c:active{cursor:grabbing}
+#nm{position:fixed;left:40px;top:32px;font-size:16px;line-height:1.7;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.7)}#nm b{display:block;font-size:24px;font-weight:600}#nm span{display:block}
+#md{position:fixed;right:40px;top:32px;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+button{font:inherit;font-size:15px;color:#efe9dd;background:none;border:0;padding:5px 0;cursor:pointer;opacity:.62;text-shadow:0 1px 3px rgba(0,0,0,.7)}button:hover{opacity:1}button.on{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#bt{position:fixed;left:40px;right:40px;bottom:26px}#ph{position:relative;height:26px;margin:0 8px}#ph i{position:absolute;bottom:4px;font-style:normal;font-size:14px;white-space:nowrap;cursor:pointer;opacity:.85;text-shadow:0 1px 3px rgba(0,0,0,.7)}#ph i:hover{opacity:1}
+#rg{width:100%;margin:0;height:22px;-webkit-appearance:none;appearance:none;background:none;cursor:pointer}#rg::-webkit-slider-runnable-track{height:3px;background:rgba(239,233,221,.4)}#rg::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:22px;margin-top:-10px;background:#efe9dd;border-radius:1px}#rg::-moz-range-track{height:3px;background:rgba(239,233,221,.4)}
+#ct{display:flex;gap:24px;align-items:center;margin-top:2px}#tt{font-variant-numeric:tabular-nums;font-size:15px;min-width:76px}#hp{margin-left:auto;font-size:14px;opacity:.7;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+#ld{position:fixed;left:40px;bottom:120px;font-size:17px}
+</style>
+<canvas id=c></canvas><div id=nm></div><div id=md></div>
+<div id=bt><div id=ph></div><input id=rg type=range min=0 max=3.25 step=.01 value=0><div id=ct><span id=tt></span></div></div>
+<div id=hp style="position:fixed;right:40px;bottom:30px">拖动转着看,滚轮远近,右键平移,空格播放,左右键一格一格走</div><div id=ld>装车</div><script src=inspect.js></script></html>
