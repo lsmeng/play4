@@ -1,0 +1,206 @@
+{
+  "ship": {
+    "samples": 4851000,
+    "seconds": 110.0,
+    "loop": true,
+    "ls": 0,
+    "le": 110.0,
+    "lufs": -16.445525793684887,
+    "true_peak_db": -3.708598735997483,
+    "bytes": 1760861,
+    "mono_ratio": 0.4861306345135456,
+    "seam_jump": 0.0075400276109576225,
+    "seam_rms_db": -1.8470957011675888,
+    "seam_spectrum_cosine": 0.8118805353673539,
+    "silence_over_200ms": []
+  },
+  "heave_a": {
+    "samples": 3528000,
+    "seconds": 80.0,
+    "loop": true,
+    "ls": 0,
+    "le": 80.0,
+    "lufs": -23.44266823923627,
+    "true_peak_db": -9.735128406826723,
+    "bytes": 1281043,
+    "mono_ratio": 0.6154932031197581,
+    "seam_jump": 0.009598654229193926,
+    "seam_rms_db": -0.13170332153956885,
+    "seam_spectrum_cosine": 0.9438296234230004,
+    "silence_over_200ms": []
+  },
+  "heave_b": {
+    "samples": 3528000,
+    "seconds": 80.0,
+    "loop": true,
+    "ls": 0,
+    "le": 80.0,
+    "lufs": -23.450275016159086,
+    "true_peak_db": -3.2857569952573806,
+    "bytes": 1281043,
+    "mono_ratio": 0.9219984735433492,
+    "seam_jump": 0.00295604532584548,
+    "seam_rms_db": 23.793163166712144,
+    "seam_spectrum_cosine": 0.7415739836831778,
+    "silence_over_200ms": []
+  },
+  "heave_c": {
+    "samples": 3528000,
+    "seconds": 80.0,
+    "loop": true,
+    "ls": 0,
+    "le": 80.0,
+    "lufs": -23.431552827067772,
+    "true_peak_db": -10.259983722708498,
+    "bytes": 1281043,
+    "mono_ratio": 0.553401247216212,
+    "seam_jump": 3.595743328332901e-05,
+    "seam_rms_db": 22.053141622162855,
+    "seam_spectrum_cosine": 0.6963292541889855,
+    "silence_over_200ms": [
+      [
+        8.311,
+        1.683
+      ],
+      [
+        18.919,
+        1.082
+      ],
+      [
+        28.672,
+        1.332
+      ],
+      [
+        38.449,
+        1.545
+      ],
+      [
+        48.576,
+        1.419
+      ],
+      [
+        58.949,
+        1.062
+      ],
+      [
+        68.548,
+        1.454
+      ],
+      [
+        78.61,
+        1.38
+      ]
+    ]
+  },
+  "heave_d": {
+    "samples": 3528000,
+    "seconds": 80.0,
+    "loop": true,
+    "ls": 0,
+    "le": 80.0,
+    "lufs": -23.340825697820883,
+    "true_peak_db": -7.348589129645207,
+    "bytes": 1281043,
+    "mono_ratio": 0.6347769297071609,
+    "seam_jump": 0.0002785407123155892,
+    "seam_rms_db": 31.797494655479174,
+    "seam_spectrum_cosine": 0.3154722103344646,
+    "silence_over_200ms": [
+      [
+        34.141,
+        0.23
+      ],
+      [
+        74.141,
+        0.228
+      ],
+      [
+        79.141,
+        0.23
+      ]
+    ]
+  },
+  "turn": {
+    "samples": 4189500,
+    "seconds": 95.0,
+    "loop": false,
+    "ls": 0,
+    "le": 0,
+    "lufs": -17.13951010250571,
+    "true_peak_db": -2.2187640916054474,
+    "bytes": 1520952,
+    "mono_ratio": 0.6297497436090935,
+    "seam_jump": 5.733840225730091e-06,
+    "seam_rms_db": 213.6046385524512,
+    "seam_spectrum_cosine": 0.0,
+    "silence_over_200ms": [
+      [
+        16.455,
+        3.541
+      ],
+      [
+        92.883,
+        2.117
+      ]
+    ],
+    "cue": {
+      "over": 0,
+      "loose": 20,
+      "brace": 60
+    }
+  },
+  "upright": {
+    "samples": 3307500,
+    "seconds": 75.0,
+    "loop": false,
+    "ls": 0,
+    "le": 0,
+    "lufs": -16.442261314737003,
+    "true_peak_db": -3.2760686590484283,
+    "bytes": 1201213,
+    "mono_ratio": 0.5288432046059703,
+    "seam_jump": 2.1258319975459017e-06,
+    "seam_rms_db": 175.87479883975718,
+    "seam_spectrum_cosine": 0.0,
+    "silence_over_200ms": [
+      [
+        12.306,
+        1.702
+      ],
+      [
+        74.524,
+        0.476
+      ]
+    ]
+  },
+  "home": {
+    "samples": 5644800,
+    "seconds": 128.0,
+    "loop": true,
+    "ls": 0,
+    "le": 128.0,
+    "lufs": -16.43805067603586,
+    "true_peak_db": -3.2068414304677386,
+    "bytes": 2048834,
+    "mono_ratio": 0.5993519561214335,
+    "seam_jump": 0.005534939526114613,
+    "seam_rms_db": 1.1982867394898513,
+    "seam_spectrum_cosine": 0.9442339435981447,
+    "silence_over_200ms": []
+  },
+  "title": {
+    "samples": 3087000,
+    "seconds": 70.0,
+    "loop": false,
+    "ls": 0,
+    "le": 0,
+    "lufs": -16.40238473671387,
+    "true_peak_db": -3.116372047277868,
+    "bytes": 1120965,
+    "mono_ratio": 0.5722591105276431,
+    "seam_jump": 9.555252518111956e-06,
+    "seam_rms_db": 22.023751456449606,
+    "seam_spectrum_cosine": 0.8004309378296733,
+    "silence_over_200ms": []
+  }
+}

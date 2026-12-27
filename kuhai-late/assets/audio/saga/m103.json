@@ -1,0 +1,112 @@
+{
+  "ratchet": {
+    "seconds": 0.16,
+    "variants": 4,
+    "loop": false
+  },
+  "winch": {
+    "seconds": 3,
+    "variants": 3,
+    "loop": true
+  },
+  "rope": {
+    "seconds": 4,
+    "variants": 3,
+    "loop": true
+  },
+  "scream": {
+    "seconds": 3,
+    "variants": 3,
+    "loop": true
+  },
+  "snap": {
+    "seconds": 1.5,
+    "variants": 4,
+    "loop": false
+  },
+  "chain": {
+    "seconds": 1.2,
+    "variants": 3,
+    "loop": false
+  },
+  "release": {
+    "seconds": 3,
+    "variants": 4,
+    "loop": false
+  },
+  "lock": {
+    "seconds": 1.8,
+    "variants": 3,
+    "loop": false
+  },
+  "water": {
+    "seconds": 4.5,
+    "variants": 3,
+    "loop": false
+  },
+  "log": {
+    "seconds": 0.3,
+    "variants": 3,
+    "loop": false
+  },
+  "chock": {
+    "seconds": 1.1,
+    "variants": 3,
+    "loop": false
+  },
+  "crack": {
+    "seconds": 1.5,
+    "variants": 4,
+    "loop": false
+  },
+  "shell": {
+    "seconds": 1.8,
+    "variants": 3,
+    "loop": false
+  },
+  "step": {
+    "seconds": 1.7,
+    "variants": 4,
+    "loop": false
+  },
+  "aim": {
+    "seconds": 0.4,
+    "variants": 3,
+    "loop": false
+  },
+  "rivet": {
+    "seconds": 0.4,
+    "variants": 4,
+    "loop": false
+  },
+  "wedge": {
+    "seconds": 0.5,
+    "variants": 3,
+    "loop": false
+  },
+  "brace": {
+    "seconds": 2,
+    "variants": 3,
+    "loop": false
+  },
+  "stand": {
+    "seconds": 2,
+    "variants": 3,
+    "loop": false
+  },
+  "hull": {
+    "seconds": 5,
+    "variants": 3,
+    "loop": true
+  },
+  "hum": {
+    "seconds": 6,
+    "variants": 3,
+    "loop": true
+  },
+  "hot": {
+    "seconds": 4,
+    "variants": 3,
+    "loop": true
+  }
+}
