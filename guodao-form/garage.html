@@ -1,0 +1,23 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=robots content=noindex><title>老国道 — 车库试车场</title><meta name=viewport content="width=device-width">
+<style>
+html,body{margin:0;height:100%;background:#0b0a09;overflow:hidden;font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#efe9dd;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+#top{position:absolute;left:42px;top:32px}#top>div:first-child{display:flex;align-items:baseline;gap:14px}#no{font-size:46px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums}#nm{font-size:23px}#ln{font-size:15px;margin-top:8px;opacity:.86}
+#gl{margin-top:16px;width:236px;opacity:0;transition:opacity .2s}#gl>div{height:3px;background:rgba(239,233,221,.26)}#gb{height:3px;width:0;background:#efe9dd}#gn{display:block;font-size:13px;margin-top:7px;opacity:.75}
+#lst{position:absolute;right:42px;top:36px;font-size:15px;line-height:1.86}#lst div{opacity:.52;display:flex;justify-content:flex-end;flex-direction:row-reverse;gap:12px;transition:opacity .2s}#lst b{font-weight:400;width:12px;text-align:center;font-variant-numeric:tabular-nums}#lst div{flex-direction:row;justify-content:flex-start;width:150px;white-space:nowrap}@media(max-width:1180px){#keys i{min-width:88px}#keys{font-size:12px}#lst{font-size:13px}}#lst .on{opacity:1;color:#ffdf9a}#lst .need{opacity:1}#lst .ok span::after{content:" ✓";opacity:.7}
+#bot{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);text-align:center;font-variant-numeric:tabular-nums}#sp{font-size:27px;font-weight:300}#sub{font-size:13px;opacity:.72;margin-top:2px}
+#keys{position:absolute;left:42px;bottom:32px;font-size:14px;line-height:1.9;opacity:0;transition:opacity .5s}#keys b{display:inline-block;min-width:30px;font-weight:500;color:#fff;margin-right:4px}#keys i{font-style:normal;display:inline-block;min-width:112px}
+#big{position:absolute;left:0;right:0;top:27%;text-align:center;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:900;font-size:38px;opacity:0;transition:opacity .25s}
+#msg{position:absolute;left:0;right:0;bottom:104px;text-align:center;font-size:19px;opacity:0;transition:opacity .2s}
+#cap{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:30px;font-weight:600;letter-spacing:.02em;opacity:0;text-shadow:0 2px 8px rgba(0,0,0,.85),0 0 2px #000}
+#cold,#fogv{position:fixed;inset:0;opacity:0;pointer-events:none}#cold{background:radial-gradient(ellipse 62% 60% at 50% 50%,rgba(210,226,245,0) 55%,rgba(206,222,240,.55) 88%,rgba(225,236,248,.9) 112%)}#fogv{background:radial-gradient(ellipse 70% 70% at 50% 45%,rgba(18,20,25,.15) 20%,rgba(12,14,18,.96) 100%)}
+#load{position:fixed;inset:0;background:rgba(11,10,9,.38);display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 74px 64px;box-sizing:border-box;transition:opacity .6s;cursor:pointer}#load.off{opacity:0;pointer-events:none}#load h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:900;font-size:74px;letter-spacing:.06em;margin:0 0 6px}#load p{margin:0;font-size:17px;opacity:.86}
+</style>
+<canvas id=c></canvas><div id=cold></div><div id=fogv></div>
+<div id=hud><div id=top><div><span id=no></span><span id=nm></span></div><div id=ln></div><div id=gl><div><div id=gb></div></div><span id=gn></span></div></div>
+<div id=lst></div><div id=bot><div id=sp>0</div><div id=sub><span id=lv></span>　<span id=kg></span></div></div>
+<div id=keys><i><b>W S</b>油门、刹车</i><i><b>E</b>干活</i><i><b>V</b>换二级、三级车</i><br><i><b>A D</b>方向</i><i><b>R</b>回道口</i><i><b>F</b>一级变二级</i><br><i><b>空格</b>手刹</i><i><b>T</b>下一条道</i><i><b>N</b>天黑　<b style="min-width:16px">C</b>回头　<b style="min-width:16px">M</b>静音</i></div>
+<div id=big></div><div id=msg></div><div id=cap></div></div>
+<div id=load><h1>老国道</h1><p id=lt>搭考场</p></div>
+<script src=garage.js></script></html>
