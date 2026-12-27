@@ -86,7 +86,7 @@ if(!G.own&&F){
   Object.defineProperty(IM,'src',{configurable:true,enumerable:src.enumerable,get:src.get,set:function(v){hook(this);src.set.call(this,v)}});
   var dec=IM.decode;if(dec)IM.decode=function(){var el=this;return dec.call(el).catch(async function(e){await nap(30);var s=el.__try;if(!s)throw e;await wait(s);return dec.call(el)})}}
 }
-})({"id":"guodao","v":"2a1c840275"})</script><script type="importmap">{"imports":{"./day1.js":"./day1.js?ver=fcbed8dd","./pk_bridge.js":"./pk_bridge.js?ver=796815be","./pk_dusk.js":"./pk_dusk.js?ver=703bd3a9","./pk_fork.js":"./pk_fork.js?ver=a2aaec43","./pk_gate.js":"./pk_gate.js?ver=9ff25191","./pk_old.js":"./pk_old.js?ver=6c4fbcbf","./pk_props.js":"./pk_props.js?ver=c1126ebe","./pk_q_road.js":"./pk_q_road.js?ver=608d7327","./pk_q_toll.js":"./pk_q_toll.js?ver=23ba71a0","./pk_q_yard.js":"./pk_q_yard.js?ver=1fc7e98f","./pk_river.js":"./pk_river.js?ver=18c9ed6e"}}</script><!--/again--><style>
+})({"id":"guodao","v":"364798ab54"})</script><script type="importmap">{"imports":{"./day1.js":"./day1.js?ver=d6d6c2a0","./pk_bridge.js":"./pk_bridge.js?ver=796815be","./pk_dusk.js":"./pk_dusk.js?ver=703bd3a9","./pk_fork.js":"./pk_fork.js?ver=a2aaec43","./pk_gate.js":"./pk_gate.js?ver=9ff25191","./pk_old.js":"./pk_old.js?ver=6c4fbcbf","./pk_props.js":"./pk_props.js?ver=c1126ebe","./pk_q_road.js":"./pk_q_road.js?ver=608d7327","./pk_q_toll.js":"./pk_q_toll.js?ver=23ba71a0","./pk_q_yard.js":"./pk_q_yard.js?ver=1fc7e98f","./pk_river.js":"./pk_river.js?ver=18c9ed6e"}}</script><!--/again--><style>
 html,body{margin:0;height:100%;background:#0b0a09;overflow:hidden;font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#efe9dd;-webkit-user-select:none;user-select:none}
 #c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.7);opacity:0;transition:opacity .5s}body.run #hud{opacity:1}
@@ -114,4 +114,4 @@ html,body{margin:0;height:100%;background:#0b0a09;overflow:hidden;font-family:"P
 addEventListener('webglcontextlost',()=>{if(window.__lost)return;window.__lost=1;let a=[];try{a=JSON.parse(sessionStorage.gd_lost||'[]').filter(t=>Date.now()-t<3e5)}catch{}a.push(Date.now());try{sessionStorage.gd_lost=JSON.stringify(a)}catch{}
 const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#0d0c0a;color:#efe6d6;display:flex;align-items:center;justify-content:center;text-align:center;font:18px/1.7 "PingFang SC",sans-serif;padding:24px';
 if(a.length<3){d.textContent='画面断了,正在重新打开。点「接着开」回到这一段。';setTimeout(()=>location.reload(),1500)}else{d.textContent='显卡一直不够用。关掉别的网页和程序,再点一下这里重开。';d.onclick=()=>{sessionStorage.removeItem('gd_lost');location.reload()}}
-document.body.append(d)},true)</script><script src=day1.js?ver=fcbed8dd></script></html>
+document.body.append(d)},true)</script><script src=day1.js?ver=d6d6c2a0></script></html>
