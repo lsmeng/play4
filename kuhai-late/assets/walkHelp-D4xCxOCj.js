@@ -1,0 +1,1 @@
+function e(e,t){let n=`c3.walkShown`,r=!1,i=0,a;try{r=!!sessionStorage.getItem(n)}catch{}return(o,s)=>{if(!r){if(s)a?.remove(),r=!0;else if(!((i+=o)<3||a)){a=document.createElement(`div`),a.className=`walkHelp`,a.textContent=t?`推左下的圆圈走路`:`W A S D 走路`,e.append(a);try{sessionStorage.setItem(n,`1`)}catch{}}}}}export{e as t};
