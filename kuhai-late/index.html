@@ -6,7 +6,118 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1a2326">
-<!--again--><script>(function(G){/* 坏网自救(again,1226)。没取到(5xx、断线、只来一半)的数据、图片、样式、字体、临时载入的模块隔 0.5、1.5、4 秒再取,最多 3 次;404 不再取。
+<!--again--><script>/*auto27+*/// Installed before the game's first resize. Native RAF timestamps, in ms.
+(function (W, game, heavy) {
+  if (!matchMedia('(pointer:coarse)').matches || !(navigator.maxTouchPoints > 0)) return;
+  if(!/Android.*Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent||'') &&
+     Math.min(innerWidth,innerHeight)>600)return;
+  const key='phone-auto:1:'+game, max=heavy?3:2, ratios=[1.7,1.55,1.42];
+  let level=0, last=0, elapsed=0, slow=0, next=0, samples=[], input=false;
+  try {
+    const v=Number(localStorage.getItem(key));
+    if(Number.isInteger(v)&&v>=0&&v<=max) level=v;
+  } catch {}
+  const callbacks=[], log=[], C=W.crisp, ps=W.__ps;
+  let mute=false, used=false, badge, lastCheck=0, blocked=true;
+  const A=W.__pa={
+    log, get level(){return level},get low(){return level>0},
+    get scale(){return ratios[Math.max(0,level-(heavy?1:0))]},
+    ratio(v,p,m){
+      if(mute || !(v>0))return v;
+      used=true;
+      // Some games floor both axes, others round. Cover the last partial
+      // pixel even in engines that floor the intermediate render target.
+      let scale=A.scale;
+      if(level===max&&innerWidth>0&&innerHeight>0)
+        scale=Math.max((Math.ceil(innerWidth*scale)+.01)/innerWidth,
+                       (Math.ceil(innerHeight*scale)+.01)/innerHeight);
+      return scale*(m?m/(devicePixelRatio||1):1);
+    },
+    on(fn){if(!callbacks.includes(fn))callbacks.push(fn)},
+    get mute(){return mute},set mute(v){mute=v;reset()},
+    ready:null, fps:0
+  };
+  if(ps){
+    // The deck starts this code from its module, after sharp has queued a frame.
+    if(game==='containment-deck')ps.pin(1);
+    Object.defineProperties(ps,{
+      room:{get:()=>true},aa:{get:()=>true},res:{get:()=>A.scale/1.7},
+      now:{get:()=>A.scale},avg:{get:()=>1000/(A.fps||60)},
+      mute:{set:v=>A.mute=v}
+    });
+    ps.ratio=A.ratio;ps.on=A.on;ps.log=log;
+  }
+  if(C){
+    const on=C.on;
+    C.ratio=A.ratio;
+    C.on=f=>{A.on(f);if(on)on.call(C,f)};
+    if(Object.getOwnPropertyDescriptor(C,'res')?.configurable)
+      Object.defineProperty(C,'res',{configurable:true,get:()=>A.scale/1.7});
+  }
+  function reset(){last=elapsed=slow=lastCheck=0;samples.length=0}
+  function interact(e){
+    if(e.isTrusted && document.readyState!=='loading'){
+      if(!input)reset(); input=true;
+    }
+  }
+  for(const k of ['touchstart','pointerdown'])addEventListener(k,interact,{passive:true,capture:true});
+  for(const k of ['pagehide','pageshow','resize','orientationchange'])addEventListener(k,reset);
+  document.addEventListener('visibilitychange',reset);
+  const debug=new URLSearchParams(location.search).get('fps')==='1';
+  function hud(){
+    if(!debug||!document.body)return;
+    if(!badge){
+      badge=document.createElement('span');
+      badge.style.cssText='position:fixed;top:max(3px,env(safe-area-inset-top));right:max(4px,env(safe-area-inset-right));background:#000a;color:white;font:12px/18px monospace;padding:0 5px;pointer-events:none;z-index:2147483647;border-radius:4px';
+      document.body.appendChild(badge);
+    }
+    const s=(A.fps?Math.round(A.fps):'--')+' FPS · L'+level+'/'+max;
+    if(badge.textContent!==s)badge.textContent=s;
+  }
+  function playable(t){
+    if(!input||mute||document.hidden||document.readyState==='loading')return false;
+    if(A.ready&&!A.ready())return false;
+    if(!lastCheck||t-lastCheck>=250){
+      lastCheck=t;
+      blocked=Array.from(document.querySelectorAll('video')).some(v=>!v.paused&&!v.loop&&v.offsetWidth>innerWidth*.7);
+      for(const e of document.querySelectorAll('#loading,#loader,#boot,#splash,#intro,#cutscene,#cinematic,#pause,.loading,.cutscene,.cinematic,[aria-busy=true],dialog[open]')){
+        if(e.hidden||e.classList.contains('off')||e.classList.contains('hidden')||e.classList.contains('gone'))continue;
+        if(e.offsetHeight>innerHeight*.2 && e.offsetWidth>innerWidth*.3){
+          const s=getComputedStyle(e);
+          if(s.visibility!=='hidden'&&+s.opacity>.05&&s.pointerEvents!=='none'){blocked=true;break}
+        }
+      }
+    }
+    return !blocked;
+  }
+  function frame(t){
+    requestAnimationFrame(frame);
+    if(debug&&!badge)hud();
+    if(!playable(t)){
+      if(last){reset();A.fps=0;hud()}
+      return;
+    }
+    const dt=t-last;
+    if(!last||dt<=0||dt>500){reset();last=t;return}
+    last=t;elapsed+=dt;samples.push(dt);
+    if(elapsed<2000)return;
+    samples.sort((a,b)=>a-b);
+    const n=samples.length, median=(samples[n>>1]+samples[(n-1)>>1])/2;
+    A.fps=1000/median;
+    samples.length=elapsed=0;
+    slow=A.fps<27?slow+1:0;
+    if(slow>=2&&level<max&&t>=next&&used){
+      slow=0;next=t+4000;level++;
+      log.push([t,A.fps,level,A.scale]);
+      try{localStorage.setItem(key,String(level))}catch{}
+      for(const f of callbacks){try{f()}catch(e){console.warn(game,e)}}
+    }
+    hud();
+  }
+A.ready=()=>W.APP?.m&&!W.APP.busy&&!W.APP.m.paused;A.on(()=>dispatchEvent(new Event('resize')));
+  requestAnimationFrame(frame);
+})(window, "kuhai-late", false);
+/*auto27-*/</script><script>(function(G){/* 坏网自救(again,1226)。没取到(5xx、断线、只来一半)的数据、图片、样式、字体、临时载入的模块隔 0.5、1.5、4 秒再取,最多 3 次;404 不再取。
    开头那串脚本浏览器不让单独重取,就整页重开一次(10 分钟内只一次),还不行给一句话和一个按钮。
    平时只看,不多发请求。换版后头 10 分钟,旧缓存先问一声服务器再用。G:id=游戏 v=整包内容号 own=游戏自己会重取文件(这里就不插手 fetch 和图片) */
 var W=window,D=document,N='again.'+G.id,gaps=[500,1500,4000],F=W.fetch,here=location.origin+'/',P=W.performance,
@@ -93,7 +204,74 @@ if(!G.own&&F){
   Object.defineProperty(IM,'src',{configurable:true,enumerable:src.enumerable,get:src.get,set:function(v){hook(this);src.set.call(this,v)}});
   var dec=IM.decode;if(dec)IM.decode=function(){var el=this;return dec.call(el).catch(async function(e){await nap(30);var s=el.__try;if(!s)throw e;await wait(s);return dec.call(el)})}}
 }
-})({"id":"kuhai-late","v":"bff7237c67"})</script><!--/again--><link rel="icon" href="data:,">
+})({"id":"kuhai-late","v":"bff7237c67"})</script><!--/again--><!--load27:kuhai-late--><link rel="preload" as="font" href="assets/fonts/title.woff2" crossorigin fetchpriority="low"><script>// Only intercept named, same-origin assets. A failed speculative request can
+// never replace the game's own download/retry path.
+((cfg)=>{
+const raw=window.fetch.bind(window), url=p=>new URL(p,document.baseURI).href
+const packed=new Map(cfg.pack.map(([p,v,n])=>[url(p),[url(v),n]]))
+const keys=new Map(cfg.cache.map(([p,h])=>[url(p),h]))
+const disk=keys.size&&window.isSecureContext&&'caches' in window?
+ caches.open('load27-'+cfg.game).catch(()=>null):null
+const slots=new Map()
+async function load(u,opt) {
+ const gz=packed.get(u)
+ if(gz&&window.DecompressionStream)try{
+  const r=await cached(gz[0],opt)
+  if(r.ok){
+   const b=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+   if(b.byteLength===gz[1])return new Response(b,{headers:{'Content-Type':'model/gltf-binary','Content-Length':String(b.byteLength)}})
+  }
+ }catch(e){if(opt?.signal?.aborted)throw e}
+ return cached(u,opt)
+}
+async function cached(u,opt){
+ const hash=keys.get(u), c=hash&&await disk
+ if(!c)return raw(u,opt)
+ const k=u+(u.includes('?')?'&':'?')+'load27='+hash
+ try{const hit=await c.match(k);if(hit)return hit}catch{}
+ const r=await raw(u,opt)
+ if(r.status===200)try{
+  // The site's retry wrapper holds the first stream. Never clone that
+  // Response directly: clone would lock the reader held by the wrapper.
+  const [live,save]=r.body.tee()
+  const copy=new Response(save)
+  ;(async()=>{
+   const b=await copy.arrayBuffer(), a=await crypto.subtle.digest('SHA-256',b)
+   if(Array.from(new Uint8Array(a),x=>x.toString(16).padStart(2,'0')).join('')===hash)
+    await c.put(k,new Response(b,{headers:{'Content-Length':String(b.byteLength),'Content-Type':r.headers.get('Content-Type')||'application/octet-stream'}}))
+  })().catch(()=>{})
+  return new Response(live,{headers:r.headers})
+ }catch{}
+ return r
+}
+window.fetch=function(i,o){
+ if((o?.method||i?.method||'GET')!=='GET'||new Headers(o?.headers||i?.headers).has('Range'))return raw(i,o)
+ const u=url(i.url||i)
+ if(cfg.trigger && u===url(cfg.trigger)){
+  cfg.trigger=null
+  prime()
+ }
+ if(slots.has(u)){
+  const r=slots.get(u);slots.delete(u)
+  return r.then(x=>x?.ok?x:load(u,o))
+ }
+ return keys.has(u)||packed.has(u)?load(u,o):raw(i,o)
+}
+function prime(){
+ if(navigator.connection?.saveData)return
+ for(const p of cfg.early){
+  const u=url(p)
+  slots.set(u,load(u,{priority:'low'}).catch(()=>null))
+ }
+ setTimeout(()=>slots.clear(),90000)
+}
+if(cfg.early.length&&!cfg.trigger){
+ if(cfg.tap)window.addEventListener('pointerdown',prime,{once:true,capture:true})
+ else if(cfg.delay)setTimeout(prime,cfg.delay)
+ else prime()
+}
+})({"game":"kuhai-late","pack":[["assets/ship/saloon_side.glb","load27-b07504d5aeb61740.bin",23005924],["assets/people/qu.glb","load27-d508c168bf924594.bin",11835820],["assets/people/lu.glb","load27-4e008a7ca04c20ca.bin",10097752]],"cache":[["load27-b07504d5aeb61740.bin","a6b5f73c70b72d85a82997896398f91f92977a75c10edbe2fc9fdfdb40b61505"],["load27-d508c168bf924594.bin","10774e5fb0d59d2e0c4d2aa6dd55404440c0fd65adf61eea9de85372aeb0b7d1"],["load27-4e008a7ca04c20ca.bin","fa1835261ad15810066ff435f7523d2ae56c0d56355df84d079197252d0c9773"],["assets/people/face_lu.fgz","7cc0ea834c3fdaa2b1313310feedcdebcc62d8c838b13fa54bb5198a7b7e5d7a"],["assets/people/face_lu_n.webp","6a4f37299fd9f40d850c6a999fada195fa3a2cbba0b584f6a0fed7695be087de"],["assets/people/face_lu_a.webp","98c9589bb0077cd72875c2231498e3378860bbe2bb19841d2ab3241738af4062"],["assets/people/face_lu_r.webp","19788c07d08308676da2326333ce7003067aadb29d0c56c8dcc006f713d5247f"],["assets/people/face_qu.fgz","4d09621bd677a55762bb68b893afa8bcfe7bbc2d7d054ddcb71729617b2ba32e"],["assets/people/face_qu_n.webp","bd836a813bd0ede68a983f45dd44ebc5130b13a3a861fc065d84ae0175c71da1"],["assets/people/face_qu_a.webp","88f550d2a485f59f4645acf17e1a400104475bfc6ccbfc06b5ec8b75d91ba876"],["assets/people/face_qu_r.webp","0f5f81fafa7c27fe68bcb5f143226aeea182cc3611b98939ea8574039b78d49e"]],"early":["assets/ship/saloon_side.glb","assets/ship/lm_side_0.webp"],"delay":0,"tap":true});
+;(()=>{let show=()=>{let el=document.createElement('aside');el.style.cssText="position:fixed;z-index:999;bottom:3vh;left:3vw;font:12px system-ui;color:#fff;background:#141c26d9;padding:5px 11px;border-radius:6px;pointer-events:none";let t=performance.now(),id=setInterval(()=>{if(!document.querySelector(".sg-card.on")||performance.now()-t>180000){clearInterval(id);el.remove();return}el.textContent=(document.documentElement.lang.startsWith('en')?'Loading ':'载入中 ')+Math.floor((performance.now()-t)/1000)+' s';if(!el.isConnected)document.body.append(el)},500)};window.addEventListener("pointerdown",()=>{setTimeout(()=>{if(document.querySelector(".sg-card.on"))show()},650)},{capture:true})})();</script><!--/load27--><link rel="icon" href="data:,">
   <script type="module" crossorigin src="./assets/index-DptmDxit.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DdV9g70i.css">
 </head>
