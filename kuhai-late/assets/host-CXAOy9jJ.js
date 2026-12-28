@@ -1,0 +1,1 @@
+var e={lang:`zh`,quality:`auto`,master:.8,music:.6,sfx:.8,voice:.9,mute:!1,scroll:1,edge:!0,smart:!1,dmg:!1,bars:0,uiScale:1,shake:1,subtitle:1,contrast:!1,keys:{}};export{e as t};
