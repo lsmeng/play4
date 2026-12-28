@@ -1,0 +1,1 @@
+function e(e,t){let n=-1e9;e.addEventListener(`pointerdown`,e=>{e.pointerType===`touch`&&(n=performance.now(),t())}),e.addEventListener(`click`,()=>{performance.now()-n>900&&t()})}export{e as t};

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>枯海：迟归</title><!--share--><meta name="description" content="A wrecked ferry lies on its side on a drained sea floor. Winch it upright while a walking lighthouse comes for it; then she grows six legs. Two chapters, about thirty minutes, on a phone or a computer. 渡船在干掉的海底侧躺了一百一十年,今天要把它绞起来,会走的灯塔正往这边来。第二章,船长出六条腿。两章约三十分钟,手机电脑都能玩。"><meta property="og:type" content="website"><meta property="og:site_name" content="试玩间 · Playtest Room"><meta property="og:title" content="枯海：迟归 · EBB: Overdue"><meta property="og:description" content="A wrecked ferry lies on its side on a drained sea floor. Winch it upright while a walking lighthouse comes for it; then she grows six legs. Two chapters, about thirty minutes, on a phone or a computer. 渡船在干掉的海底侧躺了一百一十年,今天要把它绞起来,会走的灯塔正往这边来。第二章,船长出六条腿。两章约三十分钟,手机电脑都能玩。"><meta property="og:url" content="https://lsmeng.github.io/play/kuhai-late/"><meta property="og:image" content="https://lsmeng.github.io/play/share/kuhai-late.jpg?v=ae93d1fa"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="枯海：迟归 · EBB: Overdue"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="枯海：迟归 · EBB: Overdue"><meta name="twitter:description" content="A wrecked ferry lies on its side on a drained sea floor. Winch it upright while a walking lighthouse comes for it; then she grows six legs. Two chapters, about thirty minutes, on a phone or a computer. 渡船在干掉的海底侧躺了一百一十年,今天要把它绞起来,会走的灯塔正往这边来。第二章,船长出六条腿。两章约三十分钟,手机电脑都能玩。"><meta name="twitter:image" content="https://lsmeng.github.io/play/share/kuhai-late.jpg?v=ae93d1fa"><!--/share-->
+<title>枯海：迟归</title><!--share--><meta name="description" content="A wrecked ferry lies on its side on a drained sea floor. Winch it upright while a walking lighthouse comes for it; then she grows six legs and walks. Two chapters, about fifty minutes, on a phone or a computer. 渡船在干掉的海底侧躺了一百一十年,今天要把它绞起来,会走的灯塔正往这边来。第二章,船长出六条腿,过盐湖、过长桥、摸黑过灯塔。两章约五十分钟,手机电脑都能玩。"><meta property="og:type" content="website"><meta property="og:site_name" content="试玩间 · Playtest Room"><meta property="og:title" content="枯海：迟归 · EBB: Overdue"><meta property="og:description" content="A wrecked ferry lies on its side on a drained sea floor. Winch it upright while a walking lighthouse comes for it; then she grows six legs and walks. Two chapters, about fifty minutes, on a phone or a computer. 渡船在干掉的海底侧躺了一百一十年,今天要把它绞起来,会走的灯塔正往这边来。第二章,船长出六条腿,过盐湖、过长桥、摸黑过灯塔。两章约五十分钟,手机电脑都能玩。"><meta property="og:url" content="https://lsmeng.github.io/play/kuhai-late/"><meta property="og:image" content="https://lsmeng.github.io/play/share/kuhai-late.jpg?v=ae93d1fa"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="枯海：迟归 · EBB: Overdue"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="枯海：迟归 · EBB: Overdue"><meta name="twitter:description" content="A wrecked ferry lies on its side on a drained sea floor. Winch it upright while a walking lighthouse comes for it; then she grows six legs and walks. Two chapters, about fifty minutes, on a phone or a computer. 渡船在干掉的海底侧躺了一百一十年,今天要把它绞起来,会走的灯塔正往这边来。第二章,船长出六条腿,过盐湖、过长桥、摸黑过灯塔。两章约五十分钟,手机电脑都能玩。"><meta name="twitter:image" content="https://lsmeng.github.io/play/share/kuhai-late.jpg?v=ae93d1fa"><!--/share-->
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1a2326">
@@ -204,76 +204,9 @@ if(!G.own&&F){
   Object.defineProperty(IM,'src',{configurable:true,enumerable:src.enumerable,get:src.get,set:function(v){hook(this);src.set.call(this,v)}});
   var dec=IM.decode;if(dec)IM.decode=function(){var el=this;return dec.call(el).catch(async function(e){await nap(30);var s=el.__try;if(!s)throw e;await wait(s);return dec.call(el)})}}
 }
-})({"id":"kuhai-late","v":"bff7237c67"})</script><!--/again--><!--load27:kuhai-late--><link rel="preload" as="font" href="assets/fonts/title.woff2" crossorigin fetchpriority="low"><script>// Only intercept named, same-origin assets. A failed speculative request can
-// never replace the game's own download/retry path.
-((cfg)=>{
-const raw=window.fetch.bind(window), url=p=>new URL(p,document.baseURI).href
-const packed=new Map(cfg.pack.map(([p,v,n])=>[url(p),[url(v),n]]))
-const keys=new Map(cfg.cache.map(([p,h])=>[url(p),h]))
-const disk=keys.size&&window.isSecureContext&&'caches' in window?
- caches.open('load27-'+cfg.game).catch(()=>null):null
-const slots=new Map()
-async function load(u,opt) {
- const gz=packed.get(u)
- if(gz&&window.DecompressionStream)try{
-  const r=await cached(gz[0],opt)
-  if(r.ok){
-   const b=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-   if(b.byteLength===gz[1])return new Response(b,{headers:{'Content-Type':'model/gltf-binary','Content-Length':String(b.byteLength)}})
-  }
- }catch(e){if(opt?.signal?.aborted)throw e}
- return cached(u,opt)
-}
-async function cached(u,opt){
- const hash=keys.get(u), c=hash&&await disk
- if(!c)return raw(u,opt)
- const k=u+(u.includes('?')?'&':'?')+'load27='+hash
- try{const hit=await c.match(k);if(hit)return hit}catch{}
- const r=await raw(u,opt)
- if(r.status===200)try{
-  // The site's retry wrapper holds the first stream. Never clone that
-  // Response directly: clone would lock the reader held by the wrapper.
-  const [live,save]=r.body.tee()
-  const copy=new Response(save)
-  ;(async()=>{
-   const b=await copy.arrayBuffer(), a=await crypto.subtle.digest('SHA-256',b)
-   if(Array.from(new Uint8Array(a),x=>x.toString(16).padStart(2,'0')).join('')===hash)
-    await c.put(k,new Response(b,{headers:{'Content-Length':String(b.byteLength),'Content-Type':r.headers.get('Content-Type')||'application/octet-stream'}}))
-  })().catch(()=>{})
-  return new Response(live,{headers:r.headers})
- }catch{}
- return r
-}
-window.fetch=function(i,o){
- if((o?.method||i?.method||'GET')!=='GET'||new Headers(o?.headers||i?.headers).has('Range'))return raw(i,o)
- const u=url(i.url||i)
- if(cfg.trigger && u===url(cfg.trigger)){
-  cfg.trigger=null
-  prime()
- }
- if(slots.has(u)){
-  const r=slots.get(u);slots.delete(u)
-  return r.then(x=>x?.ok?x:load(u,o))
- }
- return keys.has(u)||packed.has(u)?load(u,o):raw(i,o)
-}
-function prime(){
- if(navigator.connection?.saveData)return
- for(const p of cfg.early){
-  const u=url(p)
-  slots.set(u,load(u,{priority:'low'}).catch(()=>null))
- }
- setTimeout(()=>slots.clear(),90000)
-}
-if(cfg.early.length&&!cfg.trigger){
- if(cfg.tap)window.addEventListener('pointerdown',prime,{once:true,capture:true})
- else if(cfg.delay)setTimeout(prime,cfg.delay)
- else prime()
-}
-})({"game":"kuhai-late","pack":[["assets/ship/saloon_side.glb","load27-b07504d5aeb61740.bin",23005924],["assets/people/qu.glb","load27-d508c168bf924594.bin",11835820],["assets/people/lu.glb","load27-4e008a7ca04c20ca.bin",10097752]],"cache":[["load27-b07504d5aeb61740.bin","a6b5f73c70b72d85a82997896398f91f92977a75c10edbe2fc9fdfdb40b61505"],["load27-d508c168bf924594.bin","10774e5fb0d59d2e0c4d2aa6dd55404440c0fd65adf61eea9de85372aeb0b7d1"],["load27-4e008a7ca04c20ca.bin","fa1835261ad15810066ff435f7523d2ae56c0d56355df84d079197252d0c9773"],["assets/people/face_lu.fgz","7cc0ea834c3fdaa2b1313310feedcdebcc62d8c838b13fa54bb5198a7b7e5d7a"],["assets/people/face_lu_n.webp","6a4f37299fd9f40d850c6a999fada195fa3a2cbba0b584f6a0fed7695be087de"],["assets/people/face_lu_a.webp","98c9589bb0077cd72875c2231498e3378860bbe2bb19841d2ab3241738af4062"],["assets/people/face_lu_r.webp","19788c07d08308676da2326333ce7003067aadb29d0c56c8dcc006f713d5247f"],["assets/people/face_qu.fgz","4d09621bd677a55762bb68b893afa8bcfe7bbc2d7d054ddcb71729617b2ba32e"],["assets/people/face_qu_n.webp","bd836a813bd0ede68a983f45dd44ebc5130b13a3a861fc065d84ae0175c71da1"],["assets/people/face_qu_a.webp","88f550d2a485f59f4645acf17e1a400104475bfc6ccbfc06b5ec8b75d91ba876"],["assets/people/face_qu_r.webp","0f5f81fafa7c27fe68bcb5f143226aeea182cc3611b98939ea8574039b78d49e"]],"early":["assets/ship/saloon_side.glb","assets/ship/lm_side_0.webp"],"delay":0,"tap":true});
-;(()=>{let show=()=>{let el=document.createElement('aside');el.style.cssText="position:fixed;z-index:999;bottom:3vh;left:3vw;font:12px system-ui;color:#fff;background:#141c26d9;padding:5px 11px;border-radius:6px;pointer-events:none";let t=performance.now(),id=setInterval(()=>{if(!document.querySelector(".sg-card.on")||performance.now()-t>180000){clearInterval(id);el.remove();return}el.textContent=(document.documentElement.lang.startsWith('en')?'Loading ':'载入中 ')+Math.floor((performance.now()-t)/1000)+' s';if(!el.isConnected)document.body.append(el)},500)};window.addEventListener("pointerdown",()=>{setTimeout(()=>{if(document.querySelector(".sg-card.on"))show()},650)},{capture:true})})();</script><!--/load27--><link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-DptmDxit.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DdV9g70i.css">
+})({"id":"kuhai-late","v":"a7b6c4116a"})</script><!--/again--><link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-BGLDDq9x.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BWQjzyX7.css">
 </head>
 <body><!--share-img--><img src="/play/share/kuhai-late-s.jpg?v=670cbc89" alt="" aria-hidden="true" width="400" height="400" fetchpriority="low" decoding="async" style="all:initial;position:absolute;left:-9999px;top:0;width:400px;height:400px;pointer-events:none"><!--/share-img--><canvas id="c"></canvas><div id="ui"></div></body>
 </html>
